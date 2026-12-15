@@ -258,6 +258,24 @@ img{max-width:100%}
 .chip.wrong{background:var(--red-bg);color:var(--red);border-color:#f1c3bd}
 .fact{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0;padding:12px 14px}
 .fact-title{font-weight:700}
+/* v1.1 第三關：車城的黃金球（動畫＋大字＋影片） */
+.fact-big{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef7fb 0%,#fffdf3 100%);border-left-width:6px;padding:16px 18px;animation:factIn .7s ease-out both}
+.fact-big .fact-title{font-size:22px;display:flex;align-items:center;gap:8px}
+.fact-big .fact-text{font-size:20px;line-height:1.8;margin-top:6px}
+.fact-big .fact-note{font-size:16px;color:var(--muted,#666);margin-top:6px}
+.onion-sway{display:inline-block;transform-origin:50% 90%;animation:sway 2.4s ease-in-out infinite}
+.wind-line{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(120,170,200,0),rgba(120,170,200,.7),rgba(120,170,200,0));animation:wind 3.2s linear infinite;pointer-events:none}
+.wind-line.w1{top:18px;width:120px;animation-delay:0s}
+.wind-line.w2{top:46px;width:80px;animation-delay:1.1s}
+.wind-line.w3{top:74px;width:140px;animation-delay:2.1s}
+@keyframes factIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes wind{from{left:100%}to{left:-160px}}
+.video-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.video-box{margin-top:10px;border-radius:12px;overflow:hidden;background:#000}
+.video-box video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media (max-width:600px){.fact-big .fact-title{font-size:19px}.fact-big .fact-text{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.fact-big,.onion-sway,.wind-line{animation:none}.wind-line{display:none}}
 .tactic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tactic.ok{border-color:#9fd3b3;background:#f6fcf8}
 .tactic.ng{border-color:#f0b6b0;background:#fff8f7}
@@ -308,7 +326,7 @@ img{max-width:100%}
       <div class="brand-title">洋蔥快長大：小園丁闖關</div>
     </div>
     <span class="user-chip only-desktop hidden" id="userChip"></span>
-    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.0</button>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.1</button>
   </div>
 </header>
 <div class="env-banner" id="envBanner"></div>
@@ -322,13 +340,13 @@ img{max-width:100%}
     <div class="grid-2">
       <div class="card stack">
         <div class="tag tag-green">🌱 今天的任務</div>
-        <div class="card-title">怎樣才能讓洋蔥快快長大？ <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('怎樣才能讓洋蔥快快長大？和夥伴一起當小園丁，認識洋蔥、找出洋蔥最喜歡的環境，再一起做一份洋蔥介紹簡報！')">🔊</button></div>
-        <p class="card-sub">和夥伴一起當<b>小園丁</b>：認識洋蔥、找出洋蔥最喜歡的環境，再一起做一份洋蔥介紹簡報！</p>
+        <div class="card-title">怎樣才能讓洋蔥快快長大？ <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('怎樣才能讓洋蔥快快長大？一起當小園丁，認識洋蔥、找出洋蔥最喜歡的環境，再做一份自己的洋蔥介紹簡報！')">🔊</button></div>
+        <p class="card-sub">一起當<b>小園丁</b>：認識洋蔥、找出洋蔥最喜歡的環境，再做一份<b>自己的</b>洋蔥介紹簡報！</p>
         <div class="scene small">
           🔍 第一關　洋蔥部位小偵探<br>
           🌱 第二關　均一自學：小園丁學種菜<br>
           ☀️ 第三關　洋蔥住哪裡最舒服？<br>
-          🖥️ 第四關　雙人共編 Google 簡報<br>
+          🖥️ 第四關　我的洋蔥介紹簡報<br>
           🏆 第五關　繳交、互相學習、後測
         </div>
       </div>
@@ -384,15 +402,22 @@ img{max-width:100%}
     <div class="stage hidden" id="stage-2">
       <div class="card stack">
         <div class="row-wrap"><span class="tag tag-blue">第二關</span><span class="tag">+100 XP</span></div>
-        <div class="card-title">🌱 均一自學：小園丁學種菜 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('均一自學，小園丁學種菜。到均一教育平台完成兩個任務，再回來回答三題。')">🔊</button></div>
-        <p class="card-sub">到<b>均一教育平台</b>完成兩個任務，再回來回答三題。</p>
+        <div class="card-title">🌱 均一自學：小園丁學種菜 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('均一自學，小園丁學種菜。到均一教育平台完成兩個任務，再回來回答兩題。')">🔊</button></div>
+        <p class="card-sub">到<b>均一教育平台</b>完成兩個任務，再回來回答兩題。</p>
         <details class="acc ok" open>
           <summary>任務清單</summary>
           <div class="acc-body stack">
             <label class="check"><input type="checkbox" class="chk chk-2"> <span>① 小園丁學種菜：水及養分對蔬菜生長的影響</span></label>
             <a class="btn btn-dark btn-sm" data-cfg-href="junyiUrl1" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🎓 開啟任務 ① ↗</a>
-            <label class="check"><input type="checkbox" class="chk chk-2"> <span>② 小園丁學種菜：【觀念】蒐集資料的方法</span></label>
+            <label class="check"><input type="checkbox" class="chk chk-2"> <span>② 05. 使用簡報摘要所見所聞（學會做 Google 簡報，第四關會用到）</span></label>
             <a class="btn btn-dark btn-sm" data-cfg-href="junyiUrl2" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🎓 開啟任務 ② ↗</a>
+            <div class="fact small">
+              <div class="fact-title">🖥️ Google 簡報小教室：看完影片，試試這 4 招</div>
+              <div class="mt-1">① 新增投影片：按左上角的「＋」，多一頁空白投影片<br>
+                ② 打字：點一下「按一下即可新增標題」的框框，就可以打標題和內容<br>
+                ③ 插入圖片：上方選單「插入」→「圖片」，從電腦或雲端硬碟選照片<br>
+                ④ 換版面：上方選單「投影片」→「套用版面配置」，可以換成「標題投影片」當首頁</div>
+            </div>
           </div>
         </details>
         <div class="section-title">🧠 做完了嗎？回答三題</div>
@@ -407,7 +432,17 @@ img{max-width:100%}
         <div class="row-wrap"><span class="tag tag-blue">第三關</span><span class="tag">+100 XP</span></div>
         <div class="card-title">☀️ 洋蔥住哪裡最舒服？ <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('洋蔥住哪裡最舒服？每一組選出洋蔥最喜歡的那一張卡片，再寫下你的想法。')">🔊</button></div>
         <p class="card-sub">每一組選出<b>洋蔥最喜歡</b>的那一張卡片，再寫下你的想法。</p>
-        <div class="fact"><div class="fact-title">🧅 車城的黃金球</div><div class="small mt-1">車城、恆春一帶是臺灣有名的洋蔥產地。洋蔥大多在秋天種下，到冬天、春天收成，那時候常常吹著落山風。（可以對照校本課程「落山風下的黃金球～洋蔥」）</div></div>
+        <div class="fact fact-big">
+          <span class="wind-line w1" aria-hidden="true"></span><span class="wind-line w2" aria-hidden="true"></span><span class="wind-line w3" aria-hidden="true"></span>
+          <div class="fact-title"><span class="onion-sway" aria-hidden="true">🧅</span> 車城的黃金球 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('車城的黃金球。車城、恆春一帶是臺灣有名的洋蔥產地。洋蔥大多在秋天種下，到冬天、春天收成，那時候常常吹著落山風。')">🔊</button></div>
+          <div class="fact-text">車城、恆春一帶是臺灣有名的<b>洋蔥產地</b>。洋蔥大多在<b>秋天種下</b>，到<b>冬天、春天收成</b>，那時候常常吹著<b>落山風</b>。</div>
+          <div class="fact-note">（可以對照校本課程「落山風下的黃金球～洋蔥」）</div>
+          <div class="video-tabs" aria-label="洋蔥寶寶影片">
+            <button type="button" class="btn btn-dark btn-sm" id="vidTab1" onclick="showOnionVideo(1)">🎬 洋蔥寶寶與落山風（動畫）</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="vidTab2" onclick="showOnionVideo(2)">📖 落山風怎麼幫助洋蔥？（解說版）</button>
+          </div>
+          <div class="video-box"><video id="onionVideo" controls playsinline preload="metadata" src="videos/onion-wind-anim.mp4">你的瀏覽器不能播放影片。</video></div>
+        </div>
         <div class="stack" id="envBox"></div>
         <div>
           <label class="label" for="envWhy">我覺得洋蔥最喜歡……，因為……（至少 10 字）</label>
@@ -425,11 +460,11 @@ img{max-width:100%}
     <div class="stage hidden" id="stage-4">
       <div class="card stack">
         <div class="row-wrap"><span class="tag tag-blue">第四關</span><span class="tag">+100 XP</span></div>
-        <div class="card-title">🖥️ 雙人共編：洋蔥介紹簡報 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('雙人共編洋蔥介紹簡報。兩個人一起做一份 Google 簡報。A 做外型特徵那一頁，B 做生長環境那一頁。')">🔊</button></div>
-        <p class="card-sub">兩個人一起做一份 <b>Google 簡報</b>：<b>A 做「外型特徵」</b>那一頁，<b>B 做「生長環境」</b>那一頁。</p>
+        <div class="card-title">🖥️ 我的洋蔥介紹簡報 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('我的洋蔥介紹簡報。自己做一份 Google 簡報。第一頁是首頁，要有標題、班級、姓名。第二頁寫洋蔥的外型特徵，第三頁寫洋蔥的生長環境。')">🔊</button></div>
+        <p class="card-sub">自己做一份 <b>Google 簡報</b>：第 1 頁是<b>首頁（標題、班級、姓名）</b>，第 2 頁寫<b>外型特徵</b>，第 3 頁寫<b>生長環境</b>。</p>
 
         <details class="acc">
-          <summary>👀 先看範例：兩頁簡報長這樣（左右滑動）</summary>
+          <summary>👀 先看範例：三頁簡報長這樣（左右滑動）</summary>
           <div class="acc-body">
             <div class="carousel">
               <div class="car-track" id="carTrack"></div>
@@ -446,27 +481,17 @@ img{max-width:100%}
           <summary>步驟：打開 Classroom 的簡報</summary>
           <div class="acc-body small stack">
             <div>① 打開 <b>Google Classroom</b>，找到老師派的作業「洋蔥介紹簡報」<br>
-              ② 打開簡報，確認你的夥伴也能編輯<br>
-              ③ 各自做自己的那一頁，不要改到夥伴的頁面<br>
-              ④ 用圖片時，要用自己拍的照片，或寫上圖片從哪裡來</div>
+              ② 打開自己的簡報，第 1 頁做<b>首頁</b>：寫上<b>標題</b>（例如「洋蔥的祕密」）、<b>班級</b>、<b>姓名</b><br>
+              ③ 第 2 頁寫洋蔥的外型特徵，第 3 頁寫洋蔥的生長環境<br>
+              ④ 用圖片時，要用自己拍的照片，或寫上圖片從哪裡來<br>
+              ⑤ 做好後，第五關要把簡報連結交到「學生作品畫廊」</div>
             <a class="btn btn-dark btn-sm" data-cfg-href="classroomUrl" href="#" target="_blank" rel="noopener" style="align-self:flex-start">🏫 開啟 Google Classroom ↗</a>
           </div>
         </details>
 
-        <div class="grid-2">
-          <div>
-            <label class="label" for="partnerName">我的夥伴姓名</label>
-            <input class="input" id="partnerName" maxlength="20" placeholder="林小美">
-          </div>
-          <div>
-            <div class="label">我負責哪一頁？</div>
-            <label class="opt"><input type="radio" name="role" value="A"> 🅰️ 外型特徵</label>
-            <label class="opt"><input type="radio" name="role" value="B"> 🅱️ 生長環境</label>
-          </div>
-        </div>
         <div class="section-title">🔎 搜尋小幫手（點一下就複製，貼到 Google 搜尋）</div>
         <div class="chips" id="chipsSearch"></div>
-        <div class="section-title">📝 我的那一頁要寫的三個重點（每個至少 4 字）</div>
+        <div class="section-title">📝 我的簡報要寫的三個重點（每個至少 4 字）</div>
         <div class="stack">
           <input class="input" data-voice="1" id="point1" maxlength="60" placeholder="重點 1">
           <input class="input" data-voice="1" id="point2" maxlength="60" placeholder="重點 2">
@@ -476,7 +501,8 @@ img{max-width:100%}
           <label class="label" for="source">資料從哪裡來？（書名或網站名稱）</label>
           <input class="input" id="source" maxlength="100" placeholder="自然課本、農業部網站……">
         </div>
-        <label class="check"><input type="checkbox" class="chk chk-4"> <span>我們兩個人的頁面都做完了</span></label>
+        <label class="check"><input type="checkbox" class="chk chk-4"> <span>我的首頁有<b>標題、班級、姓名</b></span></label>
+        <label class="check"><input type="checkbox" class="chk chk-4"> <span>我的外型特徵、生長環境兩頁都做完了</span></label>
         <div class="row-wrap">
           <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
           <button class="btn btn-primary" onclick="finishStage4()">完成，前往第五關 →</button>
@@ -488,12 +514,23 @@ img{max-width:100%}
     <div class="stage hidden" id="stage-5">
       <div class="card stack">
         <div class="row-wrap"><span class="tag tag-blue">第五關</span><span class="tag">+100 XP</span></div>
-        <div class="card-title">🏆 繳交、互相學習、挑戰後測 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('繳交、互相學習、挑戰後測。先在 Classroom 繳交簡報，看別組的簡報給一個讚、一個建議，再挑戰三題後測。')">🔊</button></div>
-        <label class="check"><input type="checkbox" id="classroomDone"> <span>我們已經在 Classroom 按下「繳交」了</span></label>
-        <div class="section-title">⭐ 看看別組的簡報</div>
+        <div class="card-title">🏆 繳交、互相學習、挑戰後測 <button type="button" class="say-btn" aria-label="朗讀" onclick="speak('繳交、互相學習、挑戰後測。先把簡報連結交到學生作品畫廊，看一位同學的簡報給一個讚、一個建議，再挑戰三題後測。')">🔊</button></div>
+        <details class="acc" open>
+          <summary>怎麼繳交？把簡報連結交到學生作品畫廊</summary>
+          <div class="acc-body small stack">
+            <div>① 在自己的 Google 簡報，按右上角「<b>共用</b>」<br>
+              ② 「一般存取權」改成<b>知道連結的使用者都能檢視</b>（老師和同學才看得到；不要選「編輯者」）<br>
+              ③ 按「<b>複製連結</b>」<br>
+              ④ 打開「學生作品畫廊」，資料夾選老師說的那一個，選「繳交簡報連結」，貼上連結，寫好姓名後送出<br>
+              ⑤ 交不上去或同學說看不到時，請告訴老師</div>
+            <a class="btn btn-dark btn-sm" href="https://st887105.github.io/20261129/" target="_blank" rel="noopener" style="align-self:flex-start">🖼️ 開啟學生作品畫廊 ↗</a>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" id="classroomDone"> <span>我已經把簡報分享開成能檢視，連結也交到學生作品畫廊了</span></label>
+        <div class="section-title">⭐ 看看同學的簡報</div>
         <div>
-          <label class="label" for="peerGroup">我看的是哪一組？</label>
-          <input class="input" id="peerGroup" maxlength="30" placeholder="3 年 1 班 小華和小美">
+          <label class="label" for="peerGroup">我看的是誰的簡報？</label>
+          <input class="input" id="peerGroup" maxlength="30" placeholder="3 年 1 班 林小美">
         </div>
         <div>
           <label class="label" for="peerLike">👍 一個讚：他們哪裡做得好？（至少 6 字）</label>
@@ -607,15 +644,16 @@ img{max-width:100%}
 /* ===================== 單元設定：洋蔥快長大（三年級） ===================== */
 // ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjlbWyAP1xpbURgZqNgFOPySQprl9ii8aW__p17rfc4Fjt29b4BgkNq3FIHaogD_ob/exec';
-const APP_VERSION = 'v1.0';
+const APP_VERSION = 'v1.1';
 const CHANGELOG = [
+  { version: 'v1.1', date: '2026-12-15', desc: '第二關刪除均一「蒐集資料的方法」任務與對應題目，改成「05. 使用簡報摘要所見所聞」並加上 Google 簡報小教室；第三關「車城的黃金球」放大文字、加入動畫，並放進兩支洋蔥寶寶與落山風影片；第四關改成個人簡報，增加首頁（標題、班級、姓名）。第五關改成把 Google 簡報連結交到學生作品畫廊，並提醒先把分享開成能檢視。' },
   { version: 'v1.0', date: '2026-12-14', desc: '初版：五關闖關（洋蔥部位小偵探 → 均一自學：小園丁學種菜 → 洋蔥最適合的生長環境 → 雙人共編 Google 簡報 → Classroom 繳交、組間互學與肥料後測），PTC 帳號登入、題目朗讀、語音輸入、自動存檔，教師主控台表格／清單／圖卡三檢視。均一任務網址、Classroom 網址都在試算表 Config 修改。' }
 ];
 
 let config = {
   minReflectChars: 15,
-  junyiUrl1: 'https://www.junyiacademy.org/',
-  junyiUrl2: 'https://www.junyiacademy.org/',
+  junyiUrl1: 'https://www.junyiacademy.org/topics/ns-ele-mid#topic-page-anchor-ns-g3-05',
+  junyiUrl2: 'https://www.junyiacademy.org/article/062b10b79a9548728bc9995fca413f58?parent-topic-id=gcourse-1',
   classroomUrl: 'https://classroom.google.com/'
 };
 
@@ -639,8 +677,7 @@ const PARTS = [
 ];
 const JUNYI_Q = [
   { id: 'j1', q: '植物一直沒有喝到水，會怎麼樣？', opts: ['長得更快', '葉子枯萎、長不好', '開出更多花'], ans: 1, exp: '水是植物生長一定需要的。' },
-  { id: 'j2', q: '水澆太多，土裡一直積水，會怎麼樣？', opts: ['根可能會爛掉', '植物會長得更大', '一點影響都沒有'], ans: 0, exp: '水要剛剛好，太多太少都不好。' },
-  { id: 'j3', q: '下面哪一個是好的蒐集資料方法？', opts: ['隨便聽別人說就好', '查書或可信的網站，並記下資料來源', '自己猜一個答案'], ans: 1, exp: '記下資料從哪裡來，別人才能檢查對不對。' }
+  { id: 'j2', q: '水澆太多，土裡一直積水，會怎麼樣？', opts: ['根可能會爛掉', '植物會長得更大', '一點影響都沒有'], ans: 0, exp: '水要剛剛好，太多太少都不好。' }
 ];
 const ENV = [
   { id: 'e1', icon: '☀️', label: '陽光', opts: ['充足的陽光', '陰暗的角落'], ans: 0 },
@@ -655,8 +692,9 @@ const POST = [
 ];
 const SEARCH_CHIPS = ['洋蔥 外型', '洋蔥 鱗莖', '洋蔥 生長環境', '恆春 洋蔥', '洋蔥 怎麼種'];
 const EXAMPLES = [
-  { title: 'A 的頁面：洋蔥的外型特徵', points: ['洋蔥的葉子是綠色、中空的管子', '我們吃的是鱗莖，一層一層包起來', '底下有莖盤和很多細細的根'], src: '資料來源：自然課本' },
-  { title: 'B 的頁面：洋蔥的生長環境', points: ['喜歡充足的陽光', '土要鬆軟、排水好，不能積水', '在車城，秋天種下、冬春收成'], src: '資料來源：校本課程「落山風下的黃金球」' }
+  { cover: true, title: '第 1 頁（首頁）：洋蔥的祕密', points: ['標題：洋蔥的祕密', '班級：三年○班', '姓名：王小明'] },
+  { title: '第 2 頁：洋蔥的外型特徵', points: ['洋蔥的葉子是綠色、中空的管子', '我們吃的是鱗莖，一層一層包起來', '底下有莖盤和很多細細的根'], src: '資料來源：自然課本' },
+  { title: '第 3 頁：洋蔥的生長環境', points: ['喜歡充足的陽光', '土要鬆軟、排水好，不能積水', '在車城，秋天種下、冬春收成'], src: '資料來源：校本課程「落山風下的黃金球」' }
 ];
 
 const UNIT = {
@@ -670,17 +708,17 @@ const UNIT = {
     { n: 1, icon: '🔍', title: '部位小偵探' },
     { n: 2, icon: '🌱', title: '均一自學' },
     { n: 3, icon: '☀️', title: '生長環境' },
-    { n: 4, icon: '🖥️', title: '雙人簡報' },
+    { n: 4, icon: '🖥️', title: '我的簡報' },
     { n: 5, icon: '🏆', title: '繳交與後測' }
   ],
-  TEXT_FIELDS: ['envWhy', 'partnerName', 'point1', 'point2', 'point3', 'source', 'peerGroup', 'peerLike', 'peerTip'],
+  TEXT_FIELDS: ['envWhy', 'point1', 'point2', 'point3', 'source', 'peerGroup', 'peerLike', 'peerTip'],
   SELECT_FIELDS: [],
-  RADIO_FIELDS: ['role'],
+  RADIO_FIELDS: [],
   CHECK_FIELDS: ['classroomDone'],
   STATE_KEYS: ['parts', 'junyi', 'env', 'post'],
   COUNTERS: [['envWhy', 'envWhyCounter', 10]],
   REFLECT_QS: [
-    { key: 'reflect1', q: '我和夥伴怎麼分工做簡報？哪裡合作得好？', ph: '我負責……，夥伴負責……，我們合作得好的地方是……' },
+    { key: 'reflect1', q: '我做簡報時，哪一個步驟最難？我是怎麼完成的？', ph: '我覺得最難的是……，後來我……' },
     { key: 'reflect2', q: '我學到洋蔥要怎樣才能快快長大？', ph: '洋蔥需要……，還有……' }
   ],
   ANSWER_FIELDS: [
@@ -688,24 +726,22 @@ const UNIT = {
     { key: 'junyi', label: '均一自學題', icon: '🌱', render: s => scoreTag(mcqScore(s, JUNYI_Q, 'junyi'), JUNYI_Q.length, '答對') },
     { key: 'env', label: '生長環境卡', icon: '☀️', render: s => scoreTag(mcqScore(s, ENV, 'env'), ENV.length, '選對') },
     { key: 'envWhy', label: '洋蔥最喜歡……因為……', icon: '💬' },
-    { key: 'team', label: '夥伴・負責頁面', icon: '👥', render: s => (s.partnerName || s.role) ? escapeHtml((s.partnerName || '—') + '｜' + (s.role === 'A' ? '外型特徵' : s.role === 'B' ? '生長環境' : '—')) : '<span class="muted">—</span>' },
-    { key: 'points', label: '我那一頁的三個重點', icon: '📝', render: s => [s.point1, s.point2, s.point3].filter(Boolean).length ? '<div class="pre">' + [s.point1, s.point2, s.point3].map((p, i) => (i + 1) + '. ' + escapeHtml(p || '—')).join('<br>') + '</div>' : '<span class="muted">—</span>' },
+    { key: 'points', label: '我的簡報三個重點', icon: '📝', render: s => [s.point1, s.point2, s.point3].filter(Boolean).length ? '<div class="pre">' + [s.point1, s.point2, s.point3].map((p, i) => (i + 1) + '. ' + escapeHtml(p || '—')).join('<br>') + '</div>' : '<span class="muted">—</span>' },
     { key: 'source', label: '資料來源', icon: '📚' },
-    { key: 'peer', label: '給別組的讚與建議', icon: '⭐', render: s => s.peerGroup ? '<div class="pre">' + escapeHtml(s.peerGroup) + '<br>👍 ' + escapeHtml(s.peerLike || '—') + '<br>💡 ' + escapeHtml(s.peerTip || '—') + '</div>' : '<span class="muted">—</span>' },
+    { key: 'peer', label: '給同學的讚與建議', icon: '⭐', render: s => s.peerGroup ? '<div class="pre">' + escapeHtml(s.peerGroup) + '<br>👍 ' + escapeHtml(s.peerLike || '—') + '<br>💡 ' + escapeHtml(s.peerTip || '—') + '</div>' : '<span class="muted">—</span>' },
     { key: 'post', label: '肥料後測', icon: '🧪', render: s => scoreTag(mcqScore(s, POST, 'post'), POST.length, '答對') },
-    { key: 'reflect1', label: '心得一：分工合作', icon: '🤝' },
+    { key: 'reflect1', label: '心得一：做簡報最難的步驟', icon: '🖥️' },
     { key: 'reflect2', label: '心得二：洋蔥長大的條件', icon: '💭' }
   ],
   TABLE_COLS: [
     { label: '部位', html: s => mcqScore(s, PARTS, 'parts') + '/' + PARTS.length },
     { label: '均一', html: s => mcqScore(s, JUNYI_Q, 'junyi') + '/' + JUNYI_Q.length },
-    { label: '夥伴・頁面', html: s => escapeHtml((s.partnerName || '—') + '・' + (s.role === 'A' ? '外型' : s.role === 'B' ? '環境' : '—')) },
-    { label: 'Classroom', html: s => s.classroomDone === '1' ? '✅' : '—' },
+    { label: '已繳交', html: s => s.classroomDone === '1' ? '✅' : '—' },
     { label: '後測', html: s => mcqScore(s, POST, 'post') + '/' + POST.length }
   ],
   init() {
     setupCarousel(EXAMPLES.map(ex => '<div class="card card-tight" style="background:#fffdf6"><div class="section-title" style="font-size:16px">' + escapeHtml(ex.title) + '</div><ul class="mt-1" style="padding-left:20px">' +
-      ex.points.map(p => '<li>' + escapeHtml(p) + '</li>').join('') + '</ul><div class="small muted mt-1">' + escapeHtml(ex.src) + '</div></div>'));
+      ex.points.map(p => '<li>' + escapeHtml(p) + '</li>').join('') + '</ul>' + (ex.src ? '<div class="small muted mt-1">' + escapeHtml(ex.src) + '</div>' : '') + '</div>'));
     renderChips('chipsSearch', SEARCH_CHIPS, '📋 已複製，貼到 Google 搜尋吧！');
   },
   renderStage(n) {
@@ -715,15 +751,15 @@ const UNIT = {
     if (n === 5) renderPost();
   },
   checkBeforeReflect() {
-    if (!$('classroomDone').checked) { showToast('請先在 Classroom 繳交，再打勾', 'error'); return false; }
-    if (countChars($('peerGroup').value) < 2) { showToast('請寫下你看的是哪一組', 'error'); $('peerGroup').focus(); return false; }
+    if (!$('classroomDone').checked) { showToast('請先把簡報連結交到學生作品畫廊，再打勾', 'error'); return false; }
+    if (countChars($('peerGroup').value) < 2) { showToast('請寫下你看的是誰的簡報', 'error'); $('peerGroup').focus(); return false; }
     if (countChars($('peerLike').value) < 6) { showToast('「一個讚」至少寫 6 個字', 'error'); $('peerLike').focus(); return false; }
     if (countChars($('peerTip').value) < 6) { showToast('「一個建議」至少寫 6 個字', 'error'); $('peerTip').focus(); return false; }
     const wrong = mcqWrong(POST, 'post');
     if (wrong) { showToast('後測還有 ' + wrong + ' 題沒答對喔！', 'error'); return false; }
     return true;
   },
-  doneSummary: s => '你和 ' + (s.partnerName || '夥伴') + ' 一起完成了洋蔥介紹簡報。總經驗值 ' + s.xp + ' XP！'
+  doneSummary: s => '你完成了自己的洋蔥介紹簡報。總經驗值 ' + s.xp + ' XP！'
 };
 
 function scoreTag(n, total, word) { return '<span class="tag ' + (n === total ? 'tag-green' : '') + '">' + word + ' ' + n + ' / ' + total + '</span>'; }
@@ -745,6 +781,14 @@ function finishStage2() {
   saveStepAndGo(3);
 }
 /* 第三關 */
+const ONION_VIDEOS = { 1: 'videos/onion-wind-anim.mp4', 2: 'videos/onion-wind-explain.mp4' };
+function showOnionVideo(n) {
+  const v = $('onionVideo');
+  if (!v || v.getAttribute('src') === ONION_VIDEOS[n]) return;
+  v.pause(); v.setAttribute('src', ONION_VIDEOS[n]); v.load();
+  $('vidTab1').className = 'btn btn-sm ' + (n === 1 ? 'btn-dark' : 'btn-ghost');
+  $('vidTab2').className = 'btn btn-sm ' + (n === 2 ? 'btn-dark' : 'btn-ghost');
+}
 function renderEnv() {
   const a = state.env;
   $('envBox').innerHTML = ENV.map(e => {
@@ -763,11 +807,9 @@ function finishStage3() {
 }
 /* 第四關 */
 function finishStage4() {
-  if (countChars($('partnerName').value) < 2) { showToast('請寫下夥伴的姓名', 'error'); $('partnerName').focus(); return; }
-  if (!radioValue('role')) { showToast('請選你負責哪一頁', 'error'); return; }
   for (const id of ['point1', 'point2', 'point3']) if (countChars($(id).value) < 4) { showToast('每個重點至少寫 4 個字', 'error'); $(id).focus(); return; }
   if (countChars($('source').value) < 2) { showToast('請寫下資料從哪裡來', 'error'); $('source').focus(); return; }
-  if (!allChecked(4)) { showToast('兩個人的頁面都做完，請打勾', 'error'); return; }
+  if (!allChecked(4)) { showToast('首頁和兩頁內容都做完，請打勾', 'error'); return; }
   saveStepAndGo(5);
 }
 /* 第五關 */
