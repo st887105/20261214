@@ -326,7 +326,7 @@ img{max-width:100%}
       <div class="brand-title">洋蔥快長大：小園丁闖關</div>
     </div>
     <span class="user-chip only-desktop hidden" id="userChip"></span>
-    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.1</button>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.2</button>
   </div>
 </header>
 <div class="env-banner" id="envBanner"></div>
@@ -644,8 +644,9 @@ img{max-width:100%}
 /* ===================== 單元設定：洋蔥快長大（三年級） ===================== */
 // ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjlbWyAP1xpbURgZqNgFOPySQprl9ii8aW__p17rfc4Fjt29b4BgkNq3FIHaogD_ob/exec';
-const APP_VERSION = 'v1.1';
+const APP_VERSION = 'v1.2';
 const CHANGELOG = [
+  { version: 'v1.2', date: '2026-12-16', desc: '第三關「落山風怎麼幫助洋蔥？（解說版）」換成新影片（Gemini 製作）；動畫版影片不變。' },
   { version: 'v1.1', date: '2026-12-15', desc: '第二關刪除均一「蒐集資料的方法」任務與對應題目，改成「05. 使用簡報摘要所見所聞」並加上 Google 簡報小教室；第三關「車城的黃金球」放大文字、加入動畫，並放進兩支洋蔥寶寶與落山風影片；第四關改成個人簡報，增加首頁（標題、班級、姓名）。第五關改成把 Google 簡報連結交到學生作品畫廊，並提醒先把分享開成能檢視。' },
   { version: 'v1.0', date: '2026-12-14', desc: '初版：五關闖關（洋蔥部位小偵探 → 均一自學：小園丁學種菜 → 洋蔥最適合的生長環境 → 雙人共編 Google 簡報 → Classroom 繳交、組間互學與肥料後測），PTC 帳號登入、題目朗讀、語音輸入、自動存檔，教師主控台表格／清單／圖卡三檢視。均一任務網址、Classroom 網址都在試算表 Config 修改。' }
 ];
@@ -781,7 +782,7 @@ function finishStage2() {
   saveStepAndGo(3);
 }
 /* 第三關 */
-const ONION_VIDEOS = { 1: 'videos/onion-wind-anim.mp4', 2: 'videos/onion-wind-explain.mp4' };
+const ONION_VIDEOS = { 1: 'videos/onion-wind-anim.mp4', 2: 'videos/onion-wind-explain-v2.mp4' };
 function showOnionVideo(n) {
   const v = $('onionVideo');
   if (!v || v.getAttribute('src') === ONION_VIDEOS[n]) return;
