@@ -274,6 +274,8 @@ img{max-width:100%}
 .video-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .video-box{margin-top:10px;border-radius:12px;overflow:hidden;background:#000}
 .video-box video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+/* v1.3 直式影片：整支看得到，不超過畫面高度 */
+.video-box.portrait video{width:min(100%,calc(min(72vh,640px)*9/16));height:auto;aspect-ratio:9/16;margin:0 auto}
 @media (max-width:600px){.fact-big .fact-title{font-size:19px}.fact-big .fact-text{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.fact-big,.onion-sway,.wind-line{animation:none}.wind-line{display:none}}
 .tactic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -326,7 +328,7 @@ img{max-width:100%}
       <div class="brand-title">洋蔥快長大：小園丁闖關</div>
     </div>
     <span class="user-chip only-desktop hidden" id="userChip"></span>
-    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.2</button>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.3</button>
   </div>
 </header>
 <div class="env-banner" id="envBanner"></div>
@@ -440,8 +442,9 @@ img{max-width:100%}
           <div class="video-tabs" aria-label="洋蔥寶寶影片">
             <button type="button" class="btn btn-dark btn-sm" id="vidTab1" onclick="showOnionVideo(1)">🎬 洋蔥寶寶與落山風（動畫）</button>
             <button type="button" class="btn btn-ghost btn-sm" id="vidTab2" onclick="showOnionVideo(2)">📖 落山風怎麼幫助洋蔥？（解說版）</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="vidTab3" onclick="showOnionVideo(3)">🌬️ 落山風怎麼來？</button>
           </div>
-          <div class="video-box"><video id="onionVideo" controls playsinline preload="metadata" src="videos/onion-wind-anim.mp4">你的瀏覽器不能播放影片。</video></div>
+          <div class="video-box" id="onionVideoBox"><video id="onionVideo" controls playsinline preload="metadata" src="videos/onion-wind-anim.mp4">你的瀏覽器不能播放影片。</video></div>
         </div>
         <div class="stack" id="envBox"></div>
         <div>
@@ -644,8 +647,9 @@ img{max-width:100%}
 /* ===================== 單元設定：洋蔥快長大（三年級） ===================== */
 // ⚠️ 部署 GAS 後，把 Web App 網址貼在這裡
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjlbWyAP1xpbURgZqNgFOPySQprl9ii8aW__p17rfc4Fjt29b4BgkNq3FIHaogD_ob/exec';
-const APP_VERSION = 'v1.2';
+const APP_VERSION = 'v1.3';
 const CHANGELOG = [
+  { version: 'v1.3', date: '2026-12-17', desc: '第三關新增第三支影片「落山風怎麼來？」（直式），播放框會自動改成直式，手機上也能整支看到；原本兩支影片不變。' },
   { version: 'v1.2', date: '2026-12-16', desc: '第三關「落山風怎麼幫助洋蔥？（解說版）」換成新影片（Gemini 製作）；動畫版影片不變。' },
   { version: 'v1.1', date: '2026-12-15', desc: '第二關刪除均一「蒐集資料的方法」任務與對應題目，改成「05. 使用簡報摘要所見所聞」並加上 Google 簡報小教室；第三關「車城的黃金球」放大文字、加入動畫，並放進兩支洋蔥寶寶與落山風影片；第四關改成個人簡報，增加首頁（標題、班級、姓名）。第五關改成把 Google 簡報連結交到學生作品畫廊，並提醒先把分享開成能檢視。' },
   { version: 'v1.0', date: '2026-12-14', desc: '初版：五關闖關（洋蔥部位小偵探 → 均一自學：小園丁學種菜 → 洋蔥最適合的生長環境 → 雙人共編 Google 簡報 → Classroom 繳交、組間互學與肥料後測），PTC 帳號登入、題目朗讀、語音輸入、自動存檔，教師主控台表格／清單／圖卡三檢視。均一任務網址、Classroom 網址都在試算表 Config 修改。' }
@@ -782,13 +786,14 @@ function finishStage2() {
   saveStepAndGo(3);
 }
 /* 第三關 */
-const ONION_VIDEOS = { 1: 'videos/onion-wind-anim.mp4', 2: 'videos/onion-wind-explain-v2.mp4' };
+const ONION_VIDEOS = { 1: 'videos/onion-wind-anim.mp4', 2: 'videos/onion-wind-explain-v2.mp4', 3: 'videos/luoshan-wind-origin.mp4' };
+const ONION_VIDEO_PORTRAIT = { 3: true };
 function showOnionVideo(n) {
   const v = $('onionVideo');
   if (!v || v.getAttribute('src') === ONION_VIDEOS[n]) return;
   v.pause(); v.setAttribute('src', ONION_VIDEOS[n]); v.load();
-  $('vidTab1').className = 'btn btn-sm ' + (n === 1 ? 'btn-dark' : 'btn-ghost');
-  $('vidTab2').className = 'btn btn-sm ' + (n === 2 ? 'btn-dark' : 'btn-ghost');
+  Object.keys(ONION_VIDEOS).forEach(k => { $('vidTab' + k).className = 'btn btn-sm ' + (Number(k) === n ? 'btn-dark' : 'btn-ghost'); });
+  $('onionVideoBox').classList.toggle('portrait', !!ONION_VIDEO_PORTRAIT[n]);
 }
 function renderEnv() {
   const a = state.env;
